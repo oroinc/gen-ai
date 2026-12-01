@@ -31,7 +31,7 @@ class FeatureVoter implements VoterInterface
             return self::FEATURE_ABSTAIN;
         }
 
-        $transport = $this->getTransport();
+        $transport = $this->getTransport($scopeIdentifier);
 
         if ($transport?->getChannel()?->isEnabled()) {
             return self::FEATURE_ENABLED;
@@ -40,10 +40,13 @@ class FeatureVoter implements VoterInterface
         return self::FEATURE_DISABLED;
     }
 
-    private function getTransport(): ?Transport
+    private function getTransport(object|int|null $scopeIdentifier): ?Transport
     {
         $transportId = $this->configManager->get(
-            Configuration::getConfigKeyByName(Configuration::GENERATOR_TYPE_KEY)
+            Configuration::getConfigKeyByName(Configuration::GENERATOR_TYPE_KEY),
+            false,
+            false,
+            $scopeIdentifier
         );
 
         if (!$transportId) {

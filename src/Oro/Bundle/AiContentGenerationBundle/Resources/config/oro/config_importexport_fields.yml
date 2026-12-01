@@ -1,0 +1,7 @@
+config_importexport_fields:
+    references:
+        # Channel carries UniqueEntity over (name, organization),
+        # so two organizations may hold a channel of the same name
+        oro_ai_content_generation.generator_type:
+            entity: Oro\Bundle\IntegrationBundle\Entity\Channel
+            key: name

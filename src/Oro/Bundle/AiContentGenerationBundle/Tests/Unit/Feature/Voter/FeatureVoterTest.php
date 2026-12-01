@@ -223,4 +223,20 @@ final class FeatureVoterTest extends TestCase
             $this->featureVoter->vote('oro_ai_content_generation')
         );
     }
+
+    public function testThatTheGeneratorIsReadInTheScopeOfTheVote(): void
+    {
+        $this->requestStack->expects(self::once())
+            ->method('getCurrentRequest')
+            ->willReturn(new Request());
+        $this->configManager->expects(self::once())
+            ->method('get')
+            ->with('oro_ai_content_generation.generator_type', false, false, 42)
+            ->willReturn(null);
+
+        self::assertEquals(
+            $this->featureVoter::FEATURE_DISABLED,
+            $this->featureVoter->vote('oro_ai_content_generation', 42)
+        );
+    }
 }
